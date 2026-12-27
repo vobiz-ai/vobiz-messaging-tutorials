@@ -1,2 +1,2 @@
--r ../python/requirements.txt
+-r ../receive-sms/python/requirements.txt
 pytest==8.4.2

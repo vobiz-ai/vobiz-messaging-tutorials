@@ -1,0 +1,10 @@
+{
+  "name": "vobiz-receive-sms",
+  "version": "1.0.0",
+  "description": "Reply to incoming messages from your server.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20.12" },
+  "dependencies": { "express": "5.1.0" }
+}

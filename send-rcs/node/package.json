@@ -1,7 +1,7 @@
 {
-  "name": "vobiz-messaging-tutorials",
+  "name": "vobiz-send-rcs",
   "version": "1.0.0",
-  "description": "Send SMS and RCS, and reply to incoming messages, with the Vobiz Messaging API.",
+  "description": "Send an RCS message with buttons and answer each tap.",
   "private": true,
   "type": "module",
   "license": "MIT",
