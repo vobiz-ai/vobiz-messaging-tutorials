@@ -1,0 +1,11 @@
+{
+  "name": "vobiz-send-sms",
+  "version": "1.0.0",
+  "description": "Send one SMS and check that it was delivered.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.12"
+  }
+}

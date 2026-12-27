@@ -10,11 +10,7 @@ from flask import Flask, request
 from vobiz import send_message, setting
 
 SECRET = setting("VOBIZ_WEBHOOK_SECRET").encode()
-ANSWERS = {
-    "On my way": "Great, see you soon. Your order is at the front desk.",
-    "Hold it": "No problem, we'll keep it for 3 days.",
-}
-DEFAULT_ANSWER = "Thanks, we got your message. Reply STOP to opt out."
+ANSWER = "Thanks, we got your message. Reply STOP to opt out."
 # Vobiz answers these by itself.
 KEYWORDS = {"STOP", "STOPALL", "UNSUBSCRIBE", "CANCEL", "END", "QUIT", "OPTOUT", "START", "UNSTOP", "SUBSCRIBE", "HELP", "INFO"}
 
@@ -32,7 +28,7 @@ def reply(event_id, data):
             "from": data["to"],  # your number or RCS sender
             "to": [data["from"]],  # the person who wrote to you
             "channel": "rcs" if data["channel"] == "rcs" else "sms",
-            "text": ANSWERS.get(text, DEFAULT_ANSWER),
+            "text": ANSWER,
         },
         key=f"auto-reply-{event_id}",
     )

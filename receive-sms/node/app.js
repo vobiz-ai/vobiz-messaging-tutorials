@@ -5,11 +5,7 @@ import express from "express";
 import { sendMessage, setting } from "./vobiz.js";
 
 const SECRET = setting("VOBIZ_WEBHOOK_SECRET");
-const ANSWERS = new Map([
-  ["On my way", "Great, see you soon. Your order is at the front desk."],
-  ["Hold it", "No problem, we'll keep it for 3 days."],
-]);
-const DEFAULT_ANSWER = "Thanks, we got your message. Reply STOP to opt out.";
+const ANSWER = "Thanks, we got your message. Reply STOP to opt out.";
 // Vobiz answers these by itself.
 const KEYWORDS = new Set(["STOP", "STOPALL", "UNSUBSCRIBE", "CANCEL", "END", "QUIT", "OPTOUT", "START", "UNSTOP", "SUBSCRIBE", "HELP", "INFO"]);
 
@@ -32,7 +28,7 @@ async function reply(eventId, data) {
       from: data.to, // your number or RCS sender
       to: [data.from], // the person who wrote to you
       channel: data.channel === "rcs" ? "rcs" : "sms",
-      text: ANSWERS.get(text) ?? DEFAULT_ANSWER,
+      text: ANSWER,
     },
     `auto-reply-${eventId}`,
   );
